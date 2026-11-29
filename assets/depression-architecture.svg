@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="DM Sans, Arial, sans-serif">
+<rect width="1000" height="420" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d5a99"/></marker></defs>
+<g font-size="15" fill="#1f2340" text-anchor="middle">
+<rect x="30" y="60" width="180" height="80" rx="14" fill="#f5f6fa" stroke="#878ba6"/><text x="120" y="94" font-weight="600">Posts #Depression</text><text x="120" y="116" font-size="13" fill="#565b7a">X (API v2, twikit) · Facebook</text>
+<rect x="270" y="60" width="190" height="80" rx="14" fill="#e3e9f6" stroke="#3d5a99"/><text x="365" y="94" font-weight="600">Scraper Python</text><text x="365" y="116" font-size="13" fill="#565b7a">collecte · pseudonymisation</text>
+<path d="M210 100H268" stroke="#3d5a99" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="150" width="190" height="110" rx="14" fill="#3d5a99"/><text x="615" y="192" font-weight="600" fill="#fff">MongoDB</text><text x="615" y="214" font-size="13" fill="#dfe6f5">raw_posts</text><text x="615" y="234" font-size="13" fill="#dfe6f5">analyzed_posts</text>
+<path d="M460 100H615V148" stroke="#3d5a99" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="540" y="88" font-size="13" fill="#565b7a">posts bruts</text>
+<rect x="760" y="50" width="210" height="100" rx="14" fill="#ebe7f4" stroke="#4b3b7a"/><text x="865" y="82" font-weight="600">Modèles Hugging Face</text><text x="865" y="104" font-size="13" fill="#565b7a">sentiment : RoBERTa Twitter</text><text x="865" y="124" font-size="13" fill="#565b7a">thèmes : BART-MNLI zero-shot</text>
+<rect x="760" y="250" width="210" height="100" rx="14" fill="#ebe7f4" stroke="#4b3b7a"/><text x="865" y="282" font-weight="600">API FastAPI</text><text x="865" y="304" font-size="13" fill="#565b7a">nettoyage · normalisation</text><text x="865" y="324" font-size="13" fill="#565b7a">/analyze · /posts · /stats</text>
+<path d="M865 150V248" stroke="#4b3b7a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M365 140V300H758" stroke="#3d5a99" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="470" y="292" font-size="13" fill="#565b7a">POST /posts/process</text>
+<path d="M760 330H660V262" stroke="#3d5a99" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="705" y="352" font-size="13" fill="#565b7a">résultats</text>
+<rect x="270" y="330" width="190" height="56" rx="14" fill="#f5f6fa" stroke="#878ba6"/><text x="365" y="364" font-weight="600">mongo-express</text>
+<path d="M560 262V358H462" stroke="#3d5a99" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="20" width="960" height="380" rx="20" fill="none" stroke="#8fb3e0" stroke-dasharray="7 6"/>
+<text x="900" y="392" font-size="13" fill="#3d5a99">Docker Compose</text>
+</g></svg>
