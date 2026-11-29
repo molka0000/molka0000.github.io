@@ -151,6 +151,36 @@ window.PROJECTS = [
   videos:[]
 },
 {
+  id:"prepa", featured:true, hot:"Projet perso",
+  title:"Plateforme de préparation aux entretiens data",
+  ctx:"Projet personnel · 2026 · en ligne sur GitHub Pages",
+  domain:"Web & data", cats:["de","ia"],
+  short:"Une application web pour réviser les entretiens data, BI et IA : cours détaillés, 269 questions, exercices SQL et Python exécutés dans le navigateur, préparation RH et mini-projets.",
+  lede:"Pour préparer mes propres entretiens, j'ai conçu une plateforme de révision complète : des cours, des quiz, des simulations d'entretien par métier et surtout de vrais exercices de code, exécutés et corrigés directement dans le navigateur, sans serveur.",
+  tags:["JavaScript","HTML / CSS","SQLite (sql.js)","Python (Pyodide)","Web Worker","Markdown","GitHub Pages"],
+  cover:"assets/prepa-cover.svg",
+  demo:"https://molka0000.github.io/prepa-entretiens-data/",
+  repo:"https://github.com/molka0000/prepa-entretiens-data",
+  kpis:[["13","cours détaillés"],["269","questions"],["42","exercices SQL"],["19","exercices Python"]],
+  parts:[
+    {t:"Le besoin", s:"Réviser efficacement des domaines très variés", h:`<p>Les entretiens data couvrent beaucoup de sujets : SQL, Python, ETL, Power BI, machine learning, IA générative, MLOps, RPA, mais aussi les probabilités et les questions RH. Je voulais un seul endroit pour réviser, m'entraîner dans les conditions d'un test technique et suivre ma progression.</p>`},
+    {t:"Cours et entraînement", s:"Du cours à la simulation d'entretien", h:`<ul>
+      <li><strong>13 cours</strong> rédigés en Markdown, avec sommaire, exemples de code et questions fréquentes.</li>
+      <li><strong>269 questions</strong> : QCM, réponses chiffrées et cas pratiques avec corrigé détaillé, filtrables par thème et niveau.</li>
+      <li><strong>Simulations par métier</strong> (Data Engineer, Data Analyst, BI, AI, Data Scientist, MLOps, RPA…) : 15 questions mélangées et chronométrées, puis un bilan par thème.</li>
+      <li>Mode <strong>flashcards</strong> et révision ciblée des erreurs.</li></ul>`},
+    {t:"SQL Gym et Python Gym", s:"Du vrai code, exécuté dans le navigateur", h:`<ul>
+      <li><strong>SQL Gym</strong> : une base e-commerce, RH et produit chargée dans <strong>SQLite compilé pour le navigateur</strong> (sql.js). 42 exercices, jusqu'aux problèmes type LeetCode et StrataScratch (séries consécutives, rétention, entonnoir, médiane, pivot). La requête est exécutée puis comparée au résultat attendu, en tenant compte de l'ordre quand il est demandé.</li>
+      <li><strong>Python Gym</strong> : 19 exercices (algorithmique, traitement de données, pandas) exécutés avec <strong>Pyodide</strong> dans un <strong>Web Worker</strong>, ce qui permet d'arrêter une boucle infinie sans bloquer la page. Chaque solution est corrigée par des tests automatiques.</li></ul>`},
+    {t:"RH, mini-projets et parcours", s:"Au-delà de la technique", h:`<ul>
+      <li>26 questions comportementales avec méthode STAR, réponses personnelles enregistrées et entraînement oral chronométré, en français ou en anglais.</li>
+      <li>8 mini-projets types, comme ceux envoyés par les entreprises, avec étapes à cocher et critères d'évaluation.</li>
+      <li>Parcours par métier avec suivi de la progression par module.</li></ul>`},
+    {t:"Architecture", s:"Une application statique, sans serveur", h:`<p>Une seule page HTML et JavaScript, sans framework, qui charge ses contenus depuis des fichiers JSON. La progression est enregistrée dans le navigateur, avec un code de sauvegarde pour changer d'appareil. Hébergement gratuit sur GitHub Pages.</p>`}
+  ],
+  gallery:[{src:"assets/prepa-cover.svg",cap:"Contenu de la plateforme"}], videos:[]
+},
+{
   id:"amaris", featured:true,
   title:"Quatre robots UiPath en production",
   ctx:"Consultante RPA · Amaris Consulting, Tunis · 2026",

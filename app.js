@@ -90,7 +90,8 @@ function pageProject(p){
   var i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
   var media=p.gallery.map(function(g){return {type:'img',src:g.src,cap:g.cap}}).concat((p.videos||[]).map(function(v){return {type:'video',src:v.src,poster:v.poster,cap:v.cap}}));
   var actions='';
-  if(media.length) actions+='<a class="btn btn-grad" href="#gal-'+p.id+'" data-scroll="gal-'+p.id+'">Les captures '+ICON.arrow+'</a>';
+  if(p.demo) actions+='<a class="btn btn-grad" href="'+p.demo+'" target="_blank" rel="noopener">Voir la démo en ligne '+ICON.arrow+'</a>';
+  if(media.length) actions+='<a class="btn '+(p.demo?'btn-ghost':'btn-grad')+'" href="#gal-'+p.id+'" data-scroll="gal-'+p.id+'">Les captures '+ICON.arrow+'</a>';
   if(p.report) actions+='<a class="btn btn-ghost" href="'+p.report+'" target="_blank" rel="noopener">Lire le rapport</a>';
   if(p.repo) actions+='<a class="btn btn-ghost" href="'+p.repo+'" target="_blank" rel="noopener">Code sur GitHub</a>';
   var html='<div class="page"><div class="wrap"><div class="proj-hero"><a class="back" href="#projets">‹ Tous les projets</a><div class="ctx">'+esc(p.ctx)+'</div><h1 tabindex="-1">'+esc(p.title)+'</h1><p class="lede">'+esc(p.lede)+'</p>'+chips(p.tags)+(actions?'<div class="actions">'+actions+'</div>':'')+
