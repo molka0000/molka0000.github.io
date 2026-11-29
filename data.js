@@ -158,7 +158,7 @@ window.PROJECTS = [
   short:"Une application web pour réviser les entretiens data, BI et IA : cours détaillés, 269 questions, exercices SQL et Python exécutés dans le navigateur, préparation RH et mini-projets.",
   lede:"Pour préparer mes propres entretiens, j'ai conçu une plateforme de révision complète : des cours, des quiz, des simulations d'entretien par métier et surtout de vrais exercices de code, exécutés et corrigés directement dans le navigateur, sans serveur.",
   tags:["JavaScript","HTML / CSS","SQLite (sql.js)","Python (Pyodide)","Web Worker","Markdown","GitHub Pages"],
-  cover:"assets/prepa-cover.svg",
+  cover:"assets/prepa-accueil.jpg",
   demo:"https://molka0000.github.io/prepa-entretiens-data/",
   repo:"https://github.com/molka0000/prepa-entretiens-data",
   kpis:[["13","cours détaillés"],["269","questions"],["42","exercices SQL"],["19","exercices Python"]],
@@ -178,7 +178,16 @@ window.PROJECTS = [
       <li>Parcours par métier avec suivi de la progression par module.</li></ul>`},
     {t:"Architecture", s:"Une application statique, sans serveur", h:`<p>Une seule page HTML et JavaScript, sans framework, qui charge ses contenus depuis des fichiers JSON. La progression est enregistrée dans le navigateur, avec un code de sauvegarde pour changer d'appareil. Hébergement gratuit sur GitHub Pages.</p>`}
   ],
-  gallery:[{src:"assets/prepa-cover.svg",cap:"Contenu de la plateforme"}], videos:[]
+  gallery:[
+    {src:"assets/prepa-accueil.jpg",cap:"Accueil : progression et modules"},
+    {src:"assets/prepa-cours.jpg",cap:"Un cours détaillé avec son sommaire"},
+    {src:"assets/prepa-entrainement.jpg",cap:"Entraînement : QCM, filtres et simulations par métier"},
+    {src:"assets/prepa-sql-gym.jpg",cap:"SQL Gym : requête exécutée et vérifiée dans le navigateur"},
+    {src:"assets/prepa-python-gym.jpg",cap:"Python Gym : exercices corrigés par des tests automatiques"},
+    {src:"assets/prepa-entretien-rh.jpg",cap:"Entretien RH : entraînement oral et méthode STAR"},
+    {src:"assets/prepa-mini-projets.jpg",cap:"Mini-projets types avec étapes et critères"},
+    {src:"assets/prepa-parcours.jpg",cap:"Parcours par métier"}
+  ], videos:[]
 },
 {
   id:"amaris", featured:true,
