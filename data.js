@@ -77,7 +77,43 @@ window.PROJECTS = [
   videos:[]   // ex. {src:"assets/demo-chatbot.mp4", poster:"assets/amayas-chat.jpg", cap:"Démo"}
 },
 {
-  id:"toxicite", featured:true, hot:"Nouveau",
+  id:"depression", featured:true, hot:"Nouveau",
+  title:"Pipeline NLP d'analyse des posts #Depression",
+  ctx:"Exercice technique Data Engineer · recrutement · 2026",
+  domain:"Data engineering & IA", cats:["de","ia"],
+  short:"Collecte de posts sur les réseaux sociaux, nettoyage, analyse du sentiment et des thèmes avec Hugging Face, stockage MongoDB et API FastAPI, le tout avec Docker Compose.",
+  lede:"Un pipeline complet autour d'un sujet sensible : collecter des posts publiés avec le hashtag #Depression, les nettoyer, détecter leur sentiment et les thèmes abordés, puis exposer les résultats dans une API. Quatre services conteneurisés qui se lancent en une seule commande.",
+  tags:["Python","FastAPI","Pydantic","Hugging Face","RoBERTa","BART-MNLI","MongoDB","Docker Compose","pytest"],
+  cover:"assets/depression-architecture.svg",
+  repo:"https://github.com/molka0000/social-media-nlp-pipeline",
+  kpis:[["4","services Docker"],["2","modèles Hugging Face"],["10","thèmes détectés"],["6","endpoints API"]],
+  parts:[
+    {t:"Collecte", s:"Plusieurs sources, une même interface", h:`<ul>
+      <li>Connecteurs pour l'<strong>API X v2</strong>, <strong>twikit</strong>, l'<strong>API Graph de Facebook</strong> et un jeu de posts fictifs pour la démonstration.</li>
+      <li>Les posts bruts sont stockés dans MongoDB, puis envoyés à l'API pour analyse.</li>
+      <li><strong>Pseudonymisation</strong> : l'identifiant de l'auteur est remplacé par un hash salé ; les textes ne servent qu'à une analyse agrégée.</li>
+      <li>Limites documentées honnêtement : la recherche sur X est payante et le scraping sans API est interdit par ses conditions d'utilisation ; Facebook ne permet plus la recherche par hashtag. Le pipeline tourne donc aussi sur un jeu fictif, sans aucune donnée réelle.</li></ul>`},
+    {t:"Nettoyage", s:"Deux niveaux de texte", h:`<ul>
+      <li><strong>clean_text</strong> : URL, mentions et emojis retirés, mais casse et ponctuation conservées, car les modèles Transformers fonctionnent mieux sur du texte naturel.</li>
+      <li><strong>normalized_text</strong> : minuscules, sans accents ni ponctuation, pour les recherches et les statistiques.</li>
+      <li>Les hashtags sont gardés comme mots (#MentalHealth devient « Mental Health ») parce qu'ils portent du sens.</li></ul>`},
+    {t:"Analyse NLP", s:"Sentiment et thèmes avec Hugging Face", h:`<ul>
+      <li><strong>Sentiment</strong> : modèle RoBERTa entraîné sur des tweets (cardiffnlp), adapté au langage des réseaux sociaux : positif, neutre ou négatif.</li>
+      <li><strong>Thèmes</strong> : classification <strong>zero-shot</strong> multi-label avec BART-MNLI, sans données annotées. Dix thèmes configurables : solitude, symptômes, anxiété, soutien psychologique, traitement, travail et études, relations, pensées suicidaires, espoir et rétablissement, sensibilisation.</li>
+      <li>Seuil de détection réglable par variable d'environnement, traitement par lots.</li></ul>`},
+    {t:"API et stockage", s:"FastAPI et MongoDB", h:`<ul>
+      <li>Six routes : <code>/health</code>, <code>/clean</code>, <code>/analyze</code>, <code>/posts/process</code>, <code>/posts</code> (filtres par sentiment, thème et source) et <code>/stats</code>.</li>
+      <li>Validation des entrées avec <strong>Pydantic</strong> et documentation Swagger automatique.</li>
+      <li>MongoDB avec un <strong>index unique</strong> sur l'identifiant du post (collecte relançable sans doublons) et des index sur le sentiment, le thème et la date.</li>
+      <li>Tests unitaires avec pytest.</li></ul>`},
+    {t:"Déploiement", s:"Quatre services en une commande", h:`<p>Docker Compose lance le scraper, l'API, MongoDB et mongo-express (interface web pour consulter la base). Les modèles Hugging Face sont mis en cache dans un volume, et le scraper attend que l'API soit prête avant d'envoyer les posts.</p>
+      <p>Pistes d'amélioration : planification avec Airflow, file de messages entre le scraper et l'API, modèle multilingue pour le français et l'arabe, tableau de bord et alertes sur les posts à risque.</p>`}
+  ],
+  gallery:[{src:"assets/depression-architecture.svg",cap:"Architecture du pipeline"}],
+  videos:[]
+},
+{
+  id:"toxicite", featured:true,
   title:"Pipeline d'analyse de toxicité d'articles de presse",
   ctx:"Exercice technique Data Engineer · recrutement · 2026",
   domain:"Data engineering & IA", cats:["de","ia"],

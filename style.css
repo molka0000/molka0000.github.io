@@ -424,3 +424,103 @@ body{background:
 .other-list b{font-family:var(--serif);font-weight:500;font-size:20px}
 .other-list p{color:var(--dim);margin-top:4px}
 .badge-hot.static{position:static;flex:none}
+
+/* =========================================================
+   FINITION — version plus sobre et professionnelle
+   (dernier bloc : il prime sur les règles précédentes)
+   ========================================================= */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --blue-deep:#2449a8;
+  --shadow:0 1px 2px rgba(31,35,64,.06),0 8px 24px -6px rgba(31,35,64,.10);
+  --shadow-hover:0 2px 4px rgba(31,35,64,.06),0 16px 36px -10px rgba(31,35,64,.18);
+}
+
+/* Surfaces du navigateur */
+::selection{background:#d6e0f7;color:var(--ink)}
+html{scrollbar-color:#c4cadf transparent;scrollbar-width:thin}
+a{text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.kpi b,.tick b,.when,.results td{font-variant-numeric:tabular-nums}
+
+/* Fond et titres */
+body{background:var(--bg)}
+h1,h2{letter-spacing:-.022em;text-wrap:balance}
+.sec-sub,.page-lede,.about-text p{max-width:62ch}
+.hero h1{margin:0}
+
+/* Pas de texte en dégradé : couleur pleine */
+.hero h1 .w+.w,.kpi b,.grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--blue);-webkit-text-fill-color:currentColor}
+.hero h1 .w+.w{font-style:italic}
+.kpi b.grad-text{font-style:normal}
+
+/* Accroche sous le nom (remplace le badge au-dessus du titre) */
+.hero-role{margin:14px 0 0;font-size:clamp(18px,1.6vw,21px);font-weight:600;color:var(--ink);letter-spacing:-.005em}
+.hero .tagline{margin-top:18px}
+
+/* Décor retiré : sphère, constellation, étiquettes flottantes */
+.arch{background:linear-gradient(170deg,#7fa6f0 0%,var(--blue) 75%)}
+.arch::after{display:none}
+#sky{display:none}
+.tag{animation:none;backdrop-filter:none;background:#fff;box-shadow:var(--shadow)}
+
+/* Chiffres clés : bandeau fixe, sans défilement */
+.ticker{background:#fff;border-block:1px solid var(--line);padding:26px 0}
+.ticker-track{animation:none;width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0 auto;padding-top:0;padding-bottom:0}
+.tick{display:flex;flex-direction:column;gap:2px;color:var(--soft);font-size:15px;line-height:1.4}
+.tick b{color:var(--blue);font-size:34px;line-height:1.1;margin:0}
+@media (max-width:700px){.ticker-track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+
+/* Logos : intitulé en casse normale */
+.logos-title{text-transform:none;letter-spacing:0;font-size:15px;color:var(--soft)}
+
+/* Liste des projets : l'année à la place des numéros */
+.pnum{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--dim)}
+
+/* Couleurs d'action unies (bleu), l'orange reste un accent */
+.menu a.active{background:var(--blue);color:#fff}
+.pill-btn,.btn-grad{background:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(36,73,168,.25),0 6px 16px -6px rgba(36,73,168,.45)}
+.filter[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps li::before{background:var(--blue);border-color:var(--blue)}
+.star .fact{background:var(--blue)}
+.meter i{background:var(--blue)}
+.page-title::after{display:none}
+
+/* Plus de liseré coloré sur un seul côté des cartes */
+.card,.skill,.edu-card,.lang{border-top:1px solid var(--line)}
+
+/* Fonds plus calmes */
+.about-sec{background:#fff;border-block:1px solid var(--line)}
+.about-photo{background:linear-gradient(170deg,#7fa6f0,var(--blue))}
+.callout,.notions{background:var(--blue-light)}
+.callout b,.notions b{color:var(--blue-deep)}
+.cta-band{background:var(--ink)}
+.cta-band::before,.cta-band::after{display:none}
+.cta-band p{color:#c9cde3}
+.cta-band .btn-grad{background:#fff;color:var(--ink);box-shadow:none}
+
+/* Mouvement : transitions précises, courbes ease-out, retour au clic */
+.page{animation:pageIn .32s var(--ease-out) both}
+.hero h1 .w{animation-duration:.6s;animation-timing-function:var(--ease-out)}
+.reveal{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.btn,.pill-btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .16s var(--ease-out)}
+.btn:active,.pill-btn:active,.filter:active,.c-card:active,.g-item:active{transform:scale(.97)}
+.filter{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.toast{transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+.card,.cert,.stack-tile,.logo-tile{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.prow{transition:background-color .25s ease}
+@media (hover:hover) and (pointer:fine){
+  .pill-btn:hover,.btn-grad:hover{background:var(--blue-deep);box-shadow:0 2px 4px rgba(36,73,168,.25),0 10px 22px -8px rgba(36,73,168,.5)}
+  .cta-band .btn-grad:hover{background:var(--blue-light);color:var(--ink)}
+  .card:hover,.cert:hover,.stack-tile:hover,.logo-tile:hover{box-shadow:var(--shadow-hover)}
+}
+@media (hover:none){
+  .card:hover,.cert:hover,.stack-tile:hover,.logo-tile:hover,.g-item:hover,.c-card:hover,.btn:hover{transform:none}
+  .pprev{display:none}
+}
+/* L'année figure déjà sous chaque titre : pas de colonne en double */
+.pnum{display:none}
+.prow{grid-template-columns:minmax(0,1fr) 220px 40px}
+@media (max-width:760px){.prow{grid-template-columns:minmax(0,1fr) 32px}.pdom{display:none}}
+.tick{white-space:normal}

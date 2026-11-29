@@ -46,23 +46,24 @@ function pageHome(){
   var btns='<a class="btn btn-grad" href="#projets">Voir mes projets '+ICON.arrow+'</a>';
   if(C.cv) btns+='<a class="btn btn-ghost" href="'+C.cv+'" target="_blank" rel="noopener">'+ICON.down+' Télécharger mon CV</a>';
   else btns+='<a class="btn btn-ghost" href="#contact">Me contacter</a>';
-  var stats=[['4','stages en entreprise'],['6','projets détaillés'],['4','robots RPA en production'],['35+','KPI conçus pour une banque'],['3','langues parlées'],['2','outils BI maîtrisés']];
-  var tick=stats.concat(stats).map(function(s){return '<span class="tick"><b>'+s[0]+'</b> '+s[1]+'</span>'}).join('<span class="tick-dot" aria-hidden="true"></span>');
+  var stats=[['4','stages en entreprise'],[String(P.length),'projets détaillés'],['4','robots RPA en production'],['35+','KPI conçus pour une banque']];
+  var tick=stats.map(function(s){return '<li class="tick"><b>'+s[0]+'</b><span>'+s[1]+'</span></li>'}).join('');
   return ''+
   '<div class="page">'+
   '<section class="hero" aria-label="Présentation">'+
    '<div class="wrap hero-in">'+
-    '<div class="hero-txt"><span class="role-badge">'+esc(C.role)+'</span>'+
+    '<div class="hero-txt">'+
     '<h1><span class="w">Molka</span> <span class="w">Amara</span></h1>'+
+    '<p class="hero-role">'+esc(C.role)+'</p>'+
     '<p class="tagline">Je transforme des données dispersées en tableaux de bord, en modèles et en automatisations que les équipes utilisent vraiment.</p>'+
     '<div class="actions">'+btns+'</div>'+
     '<div class="hero-meta"><span>'+esc(C.city)+'</span>'+(C.openToWork?'<span class="open">Disponible</span>':'')+'</div></div>'+
-    '<div class="portrait"><canvas id="sky" aria-hidden="true"></canvas><div class="arch"></div>'+photo+
+    '<div class="portrait"><div class="arch"></div>'+photo+
     '<span class="tag t1">Power BI · Qlik</span><span class="tag t2">RAG · LLM</span><span class="tag t3">UiPath</span></div>'+
    '</div></section>'+
-  '<div class="ticker" aria-label="Chiffres clés"><div class="ticker-track">'+tick+'</div></div>'+'<section class="logos-sec"><div class="wrap"><p class="logos-title">Ils m\'ont fait confiance</p><div class="logos">'+window.EXPERIENCES.filter(function(x){return x.logo}).map(function(x){return '<a href="#experience" class="logo-tile" title="'+esc(x.org)+'"><img src="'+x.logo+'" alt="'+esc(x.org)+'" loading="lazy"></a>'}).join('')+'</div></div></section>'+
-  '<section class="reveal"><div class="wrap"><div class="sec-head"><div><h2 class="sec-title">Projets sélectionnés</h2><p class="sec-sub">Une sélection, de la BI à l\'IA générative. Survolez une ligne pour l\'aperçu, cliquez pour le détail.</p></div><a class="btn btn-ghost" href="#projets">Tous les projets '+ICON.arrow+'</a></div>'+
-    '<ol class="plist">'+featured.map(function(p,i){return '<li><a class="prow" href="#projet-'+p.id+'"><span class="pnum">0'+(i+1)+'</span><span class="ptitle"><b>'+esc(p.title)+'</b><small>'+esc(p.ctx)+'</small></span><span class="pdom">'+esc(p.domain)+'</span><span class="parrow">'+ICON.arrow+'</span><span class="pprev">'+visual(p)+'</span></a></li>'}).join('')+'</ol>'+
+  '<div class="ticker"><ul class="ticker-track wrap" aria-label="Chiffres clés">'+tick+'</ul></div>'+'<section class="logos-sec"><div class="wrap"><p class="logos-title">Ils m\'ont fait confiance</p><div class="logos">'+window.EXPERIENCES.filter(function(x){return x.logo}).map(function(x){return '<a href="#experience" class="logo-tile" title="'+esc(x.org)+'"><img src="'+x.logo+'" alt="'+esc(x.org)+'" loading="lazy"></a>'}).join('')+'</div></div></section>'+
+  '<section class="reveal"><div class="wrap"><div class="sec-head"><div><h2 class="sec-title">Projets sélectionnés</h2><p class="sec-sub">De la BI à l\'IA générative : chaque projet est détaillé étape par étape.</p></div><a class="btn btn-ghost" href="#projets">Tous les projets '+ICON.arrow+'</a></div>'+
+    '<ol class="plist">'+featured.map(function(p,i){var yr=(p.ctx.match(/(19|20)\d{2}/)||[''])[0];return '<li><a class="prow" href="#projet-'+p.id+'"><span class="pnum">'+yr+'</span><span class="ptitle"><b>'+esc(p.title)+'</b><small>'+esc(p.ctx)+'</small></span><span class="pdom">'+esc(p.domain)+'</span><span class="parrow">'+ICON.arrow+'</span><span class="pprev">'+visual(p)+'</span></a></li>'}).join('')+'</ol>'+
   '</div></section>'+
   '<section class="reveal about-sec"><div class="wrap about-grid">'+
     '<div class="about-photo">'+photo+'</div>'+
@@ -78,7 +79,7 @@ function ctaBand(){return '<div class="wrap"><div class="cta-band reveal"><h2>Tr
 
 function pageProjects(){
   var f=[["all","Tous"],["bi","Business Intelligence"],["de","Data engineering"],["ia","IA & machine learning"],["rpa","RPA & automatisation"]];
-  return '<div class="page"><div class="wrap"><div class="page-top"><span class="kicker">Mon travail</span><h1 class="page-title">Projets</h1><p class="page-lede">Stages, missions et projets d\'école. Cliquez sur un projet pour voir comment je m\'y suis prise, étape par étape.</p></div>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Projets</h1><p class="page-lede">Stages, missions et projets d\'école. Cliquez sur un projet pour voir comment je m\'y suis prise, étape par étape.</p></div>'+
   '<div class="filters" role="group" aria-label="Filtrer les projets">'+f.map(function(x,i){return '<button class="filter" data-filter="'+x[0]+'" aria-pressed="'+(i===0)+'">'+x[1]+'</button>'}).join('')+'</div>'+
   '<div class="grid" id="grid">'+P.map(function(p){return '<a class="card" href="#projet-'+p.id+'" data-cats="'+p.cats.join(' ')+'"><div class="thumb">'+(p.hot?'<span class="badge-hot">'+p.hot+'</span>':'')+visual(p)+'</div><div class="body"><span class="domain">'+esc(p.domain)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.short)+'</p>'+chips(p.tags.slice(0,4))+'</div></a>'}).join('')+'</div>'+
   '<section class="others"><h2 class="sec-title">Autres projets</h2><ul class="other-list">'+window.OTHER_PROJECTS.map(function(o){return '<li class="reveal"><div><b>'+esc(o[0])+'</b><p>'+esc(o[1])+'</p></div>'+(o[2]?'<span class="badge-hot static">'+o[2]+'</span>':'')+'</li>'}).join('')+'</ul></section>'+
@@ -110,14 +111,14 @@ function pageProject(p){
 }
 
 function pageExperience(){
-  return '<div class="page"><div class="wrap"><div class="page-top"><span class="kicker">Parcours</span><h1 class="page-title">Expérience</h1><p class="page-lede">Mon parcours, en commençant par ce que je fais aujourd\'hui.</p></div>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Expérience</h1><p class="page-lede">Mon parcours, en commençant par ce que je fais aujourd\'hui.</p></div>'+
   '<div class="xp-list">'+window.EXPERIENCES.map(function(x){return '<article class="xp reveal"><div>'+(x.logo?'<img class="xp-logo" src="'+x.logo+'" alt="Logo '+esc(x.org)+'" loading="lazy">':'')+'<div class="when">'+x.when+'</div><span class="where">'+x.where+'</span>'+(x.now?'<span class="now">En cours</span>':'')+'</div><div><h3>'+x.title+'</h3><div class="org">'+x.org+'</div><ul>'+x.bullets.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>'+chips(x.tags)+(x.link?'<a class="more" href="#projet-'+x.link+'">Voir le projet ›</a>':'')+'</div></article>'}).join('')+'</div>'+
   '<section><h2 class="sec-title" style="margin-bottom:24px">Formation</h2><div class="edu">'+window.EDUCATION.map(function(e){return '<article class="edu-card reveal"><h3>'+e.title+'</h3><div class="org">'+e.org+'</div><p style="color:var(--dim);font-weight:700;font-size:13.5px;margin-bottom:8px">'+e.when+'</p><p>'+e.text+'</p></article>'}).join('')+'</div></section>'+
   '</div>'+ctaBand()+'</div>';
 }
 
 function pageSkills(){
-  return '<div class="page"><div class="wrap"><div class="page-top"><span class="kicker">Boîte à outils</span><h1 class="page-title">Compétences</h1><p class="page-lede">Uniquement des outils que j\'ai vraiment utilisés. Pour chacun, le projet où vous pouvez le voir à l\'œuvre.</p></div>'+'<div class="stack-wall">'+window.STACK.map(function(s){return '<div class="stack-tile reveal"><img src="assets/stack/'+s[1]+'.png" alt="" loading="lazy"><span>'+s[0]+'</span></div>'}).join('')+'</div>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Compétences</h1><p class="page-lede">Uniquement des outils que j\'ai vraiment utilisés. Pour chacun, le projet où vous pouvez le voir à l\'œuvre.</p></div>'+'<div class="stack-wall">'+window.STACK.map(function(s){return '<div class="stack-tile reveal"><img src="assets/stack/'+s[1]+'.png" alt="" loading="lazy"><span>'+s[0]+'</span></div>'}).join('')+'</div>'+
   '<div class="skills">'+window.SKILLS.map(function(s){return '<article class="skill reveal" style="--c:'+s.c+'"><h3>'+s.t+'</h3>'+chips(s.items)+'<p class="proof">Vu dans : '+s.proof.map(function(id){var p=byId(id);return '<a href="#projet-'+id+'">'+esc(p.title)+'</a>'}).join(', ')+'</p></article>'}).join('')+'</div>'+
   '<p class="notions"><b>Notions acquises pendant mon cursus :</b> Hadoop, Hive, Spark, SAP (BW, HANA, Fiori), Dynamics 365 CRM, Java / Spring Boot, .NET, réseaux et sécurité (EVE-NG, FortiGate).</p>'+
   '<section><h2 class="sec-title">Langues</h2><div class="langs">'+window.LANGS.map(function(l){return '<div class="lang reveal"><b>'+l[0]+'</b><span>'+l[1]+'</span><div class="meter"><i style="width:'+l[2]+'%"></i></div></div>'}).join('')+'</div></section>'+
@@ -125,7 +126,7 @@ function pageSkills(){
 }
 
 function pageCerts(){
-  return '<div class="page"><div class="wrap"><div class="page-top"><span class="kicker">Formation continue</span><h1 class="page-title">Certifications</h1><p class="page-lede">Parce qu\'on n\'a jamais fini d\'apprendre. Cliquez sur un certificat pour l\'agrandir.</p></div>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Certifications</h1><p class="page-lede">Parce qu\'on n\'a jamais fini d\'apprendre. Cliquez sur un certificat pour l\'agrandir.</p></div>'+
   '<div class="certs">'+window.CERTS.map(function(c,n){return '<article class="cert reveal"><button class="c-img" data-cert="'+n+'" aria-label="Agrandir le certificat : '+esc(c.title)+'">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':'<div class="c-ph"><div><b>'+esc(c.issuer)+'</b><small>Certificat</small></div></div>')+'</button><div class="c-body"><h3>'+esc(c.title)+'</h3><div class="issuer">'+esc(c.issuer)+(c.date?' · '+c.date:'')+'</div><div class="c-foot"><span class="state '+c.state+'">'+c.stateLabel+'</span>'+(c.url?'<a class="verify" href="'+c.url+'" target="_blank" rel="noopener">Vérifier</a>':'')+'</div></div></article>'}).join('')+'</div>'+
   '</div><section></section></div>';
 }
@@ -135,7 +136,7 @@ function pageContact(){
     '<a class="c-card" href="'+C.linkedin+'" target="_blank" rel="noopener"><span class="c-ico">'+ICON.li+'</span><span><small>LinkedIn</small><b>'+C.linkedinLabel+'</b></span></a>'+
     (C.github?'<a class="c-card" href="'+C.github+'" target="_blank" rel="noopener"><span class="c-ico">'+ICON.gh+'</span><span><small>GitHub</small><b>'+C.github.replace('https://','')+'</b></span></a>':'')+
     '<div class="c-card"><span class="c-ico">'+ICON.pin+'</span><span><small>Localisation</small><b>'+C.city+'</b></span></div>';
-  return '<div class="page"><div class="wrap"><div class="contact-hero"><span class="kicker">Contact</span><h1>On en <span class="grad-text">parle ?</span></h1><p>Je cherche un poste en data analytics, BI, IA ou RPA (CDI, CDD ou CIVP). Une question sur un projet, une opportunité, ou juste envie d\'échanger ? Le plus simple, c\'est l\'e-mail.</p></div>'+
+  return '<div class="page"><div class="wrap"><div class="contact-hero"><h1>On en <span class="grad-text">parle ?</span></h1><p>Je cherche un poste en data analytics, BI, IA ou RPA (CDI, CDD ou CIVP). Une question sur un projet, une opportunité, ou juste envie d\'échanger ? Le plus simple, c\'est l\'e-mail.</p></div>'+
   '<div class="contact-cards">'+cards+'</div>'+
   '<div class="contact-actions"><a class="btn btn-grad" href="mailto:'+C.email+'">'+ICON.mail.replace('<svg','<svg fill="none" stroke="currentColor" stroke-width="2"')+' M\'écrire un e-mail</a></div>'+
   '</div><section></section></div>';
