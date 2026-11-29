@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="DM Sans, Arial, sans-serif">
+<rect width="1000" height="420" fill="#ffffff"/>
+<g font-size="15" fill="#1f2340" text-anchor="middle">
+<text x="500" y="70" font-size="30" font-weight="700" fill="#1f2340">Prépa entretiens data</text>
+<text x="500" y="98" font-size="15" fill="#565b7a">Cours, quiz, exercices de code et simulations d'entretien</text>
+<rect x="40" y="130" width="215" height="120" rx="16" fill="#e3e9f6" stroke="#3d5a99"/><text x="147" y="182" font-size="34" font-weight="700" fill="#3d5a99">13</text><text x="147" y="212" font-weight="600">cours détaillés</text><text x="147" y="232" font-size="13" fill="#565b7a">SQL, Python, BI, ML, IA, RPA…</text>
+<rect x="275" y="130" width="215" height="120" rx="16" fill="#ebe7f4" stroke="#4b3b7a"/><text x="382" y="182" font-size="34" font-weight="700" fill="#4b3b7a">269</text><text x="382" y="212" font-weight="600">questions</text><text x="382" y="232" font-size="13" fill="#565b7a">QCM · cas pratiques · flashcards</text>
+<rect x="510" y="130" width="215" height="120" rx="16" fill="#e3e9f6" stroke="#3d5a99"/><text x="617" y="182" font-size="34" font-weight="700" fill="#3d5a99">42</text><text x="617" y="212" font-weight="600">exercices SQL</text><text x="617" y="232" font-size="13" fill="#565b7a">SQLite dans le navigateur</text>
+<rect x="745" y="130" width="215" height="120" rx="16" fill="#ebe7f4" stroke="#4b3b7a"/><text x="852" y="182" font-size="34" font-weight="700" fill="#4b3b7a">19</text><text x="852" y="212" font-weight="600">exercices Python</text><text x="852" y="232" font-size="13" fill="#565b7a">tests automatiques (Pyodide)</text>
+<rect x="40" y="275" width="450" height="100" rx="16" fill="#f5f6fa" stroke="#878ba6"/><text x="265" y="317" font-weight="600">8 parcours métiers</text><text x="265" y="341" font-size="13" fill="#565b7a">Data Engineer · Data Analyst · BI · AI · Data Scientist · MLOps · RPA…</text>
+<rect x="510" y="275" width="450" height="100" rx="16" fill="#3d5a99"/><text x="735" y="317" font-weight="600" fill="#fff">Entretien RH et 8 mini-projets</text><text x="735" y="341" font-size="13" fill="#dfe6f5">méthode STAR · oral chronométré · cas pratiques types</text>
+<rect x="20" y="20" width="960" height="380" rx="20" fill="none" stroke="#8fb3e0" stroke-dasharray="7 6"/>
+</g></svg>
