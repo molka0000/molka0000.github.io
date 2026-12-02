@@ -5,6 +5,8 @@ var app=document.getElementById('app');
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var EN=document.documentElement.lang==='en';
+var t=function(fr,en){return EN?en:fr};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var byId=function(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null};
 
@@ -42,47 +44,47 @@ function chips(list){return '<ul class="chips">'+list.map(function(x){var ic=ico
 /* ---------- pages ---------- */
 function pageHome(){
   var featured=P.filter(function(p){return p.featured});
-  var photo=C.photo?'<img src="'+C.photo+'" alt="Portrait de '+esc(C.name)+'">':'<span class="initials" aria-hidden="true">MA</span>';
-  var btns='<a class="btn btn-grad" href="#projets">Voir mes projets '+ICON.arrow+'</a>';
-  if(C.cv) btns+='<a class="btn btn-ghost" href="'+C.cv+'" target="_blank" rel="noopener">'+ICON.down+' Télécharger mon CV</a>';
-  else btns+='<a class="btn btn-ghost" href="#contact">Me contacter</a>';
-  var stats=[['4','stages en entreprise'],[String(P.length),'projets détaillés'],['4','robots RPA en production'],['35+','KPI conçus pour une banque']];
+  var photo=C.photo?'<img src="'+C.photo+'" alt="'+t("Portrait de ","Portrait of ")+esc(C.name)+'">':'<span class="initials" aria-hidden="true">MA</span>';
+  var btns='<a class="btn btn-grad" href="#projets">'+t("Voir mes projets ","See my projects ")+''+ICON.arrow+'</a>';
+  if(C.cv) btns+='<a class="btn btn-ghost" href="'+C.cv+'" target="_blank" rel="noopener">'+ICON.down+' '+t("Télécharger mon CV","Download my CV")+'</a>';
+  else btns+='<a class="btn btn-ghost" href="#contact">'+t("Me contacter","Contact me")+'</a>';
+  var stats=[['4',t('stages en entreprise','company internships')],[String(P.length),t('projets détaillés','detailed projects')],['4',t('robots RPA en production','RPA robots in production')],['35+',t('KPI conçus pour une banque','KPIs designed for a bank')]];
   var tick=stats.map(function(s){return '<li class="tick"><b data-count="'+s[0]+'">'+s[0]+'</b><span>'+s[1]+'</span></li>'}).join('');
   return ''+
   '<div class="page">'+
-  '<section class="hero" aria-label="Présentation">'+
+  '<section class="hero" aria-label="'+t("Présentation","Introduction")+'">'+
    '<div class="wrap hero-in">'+
     '<div class="hero-txt">'+
     '<h1><span class="w">Molka</span> <span class="w">Amara</span></h1>'+
     '<p class="hero-role">'+esc(C.role)+'</p>'+
-    '<p class="tagline">Je transforme des données dispersées en tableaux de bord, en modèles et en automatisations que les équipes utilisent vraiment.</p>'+
+    '<p class="tagline">'+t("Je transforme des données dispersées en tableaux de bord, en modèles et en automatisations que les équipes utilisent vraiment.","I turn scattered data into dashboards, models and automations that teams actually use.")+'</p>'+
     '<div class="actions">'+btns+'</div>'+
-    '<div class="hero-meta"><span>36.81° N · 10.18° E — '+esc(C.city)+'</span>'+(C.openToWork?'<span class="open">Disponible</span>':'')+'</div></div>'+
+    '<div class="hero-meta"><span>36.81° N · 10.18° E — '+esc(C.city)+'</span>'+(C.openToWork?'<span class="open">'+t('Disponible','Open to work')+'</span>':'')+'</div></div>'+
     '<div class="portrait"><div class="arch"></div>'+photo+
     '<span class="tag t1">Power BI · Qlik</span><span class="tag t2">RAG · LLM</span><span class="tag t3">UiPath</span></div>'+
    '</div></section>'+
-  '<div class="ticker"><ul class="ticker-track wrap" aria-label="Chiffres clés">'+tick+'</ul></div>'+'<section class="logos-sec"><div class="wrap"><p class="logos-title">Ils m\'ont fait confiance</p><div class="logos">'+window.EXPERIENCES.filter(function(x){return x.logo}).map(function(x){return '<a href="#experience" class="logo-tile" title="'+esc(x.org)+'"><img src="'+x.logo+'" alt="'+esc(x.org)+'" loading="lazy"></a>'}).join('')+'</div></div></section>'+
-  '<section class="reveal"><div class="wrap"><div class="sec-head"><div><h2 class="sec-title">Projets sélectionnés</h2><p class="sec-sub">De la BI à l\'IA générative : chaque projet est détaillé étape par étape.</p></div><a class="btn btn-ghost" href="#projets">Tous les projets '+ICON.arrow+'</a></div>'+
+  '<div class="ticker"><ul class="ticker-track wrap" aria-label="'+t("Chiffres clés","Key figures")+'">'+tick+'</ul></div>'+'<section class="logos-sec"><div class="wrap"><p class="logos-title">'+t("Ils m\'ont fait confiance","They trusted me")+'</p><div class="logos">'+window.EXPERIENCES.filter(function(x){return x.logo}).map(function(x){return '<a href="#experience" class="logo-tile" title="'+esc(x.org)+'"><img src="'+x.logo+'" alt="'+esc(x.org)+'" loading="lazy"></a>'}).join('')+'</div></div></section>'+
+  '<section class="reveal"><div class="wrap"><div class="sec-head"><div><h2 class="sec-title">'+t("Projets sélectionnés","Selected projects")+'</h2><p class="sec-sub">'+t("De la BI à l\'IA générative : chaque projet est détaillé étape par étape.","From BI to generative AI: each project is broken down step by step.")+'</p></div><a class="btn btn-ghost" href="#projets">'+t("Tous les projets ","All projects ")+''+ICON.arrow+'</a></div>'+
     '<ol class="plist">'+featured.map(function(p,i){var yr=(p.ctx.match(/(19|20)\d{2}/)||[''])[0];return '<li><a class="prow" href="#projet-'+p.id+'"><span class="pnum">'+yr+'</span><span class="ptitle"><b>'+esc(p.title)+'</b><small>'+esc(p.ctx)+'</small></span><span class="pdom">'+esc(p.domain)+'</span><span class="parrow">'+ICON.arrow+'</span><span class="pprev">'+visual(p)+'</span></a></li>'}).join('')+'</ol>'+
   '</div></section>'+
   '<section class="reveal about-sec"><div class="wrap about-grid">'+
     '<div class="about-photo">'+photo+'</div>'+
-    '<div class="about-text"><h2 class="sec-title">Une matheuse qui a pris goût à la data</h2>'+
-    '<p>J\'ai commencé par une licence en maths appliquées, puis j\'ai fait mon école d\'ingénieur à ESPRIT, option BI. Depuis, je touche à tout ce qui concerne la donnée : la ranger, la modéliser, la rendre lisible, en tirer des prédictions, et automatiser ce qui peut l\'être.</p>'+
-    '<p>À chaque stage, il a fallu apprendre un outil que je ne connaissais pas : Qlik Sense chez Talan, le RAG chez Amayas, la RPA chez Amaris. C\'est ce que je préfère dans ce métier. Aujourd\'hui, c\'est moi qui enseigne Power BI chez GOMYCODE.</p>'+
-    '<a class="btn btn-ghost" style="margin-top:24px" href="#experience">Mon parcours '+ICON.arrow+'</a></div>'+
+    '<div class="about-text"><h2 class="sec-title">'+t("Une matheuse qui a pris goût à la data","A math person who fell for data")+'</h2>'+
+    '<p>'+t("J\'ai commencé par une licence en maths appliquées, puis j\'ai fait mon école d\'ingénieur à ESPRIT, option BI. Depuis, je touche à tout ce qui concerne la donnée : la ranger, la modéliser, la rendre lisible, en tirer des prédictions, et automatiser ce qui peut l\'être.","I started with a bachelor's degree in applied mathematics, then earned my engineering degree at ESPRIT, majoring in BI. Since then, I've worked on every side of data: organizing it, modeling it, making it readable, building predictions from it, and automating whatever can be automated.")+'</p>'+
+    '<p>'+t("À chaque stage, il a fallu apprendre un outil que je ne connaissais pas : Qlik Sense chez Talan, le RAG chez Amayas, la RPA chez Amaris. C\'est ce que je préfère dans ce métier. Aujourd\'hui, c\'est moi qui enseigne Power BI chez GOMYCODE.","Every internship meant learning a tool I had never used: Qlik Sense at Talan, RAG at Amayas, RPA at Amaris. That's what I enjoy most about this work. Today, I'm the one teaching Power BI at GOMYCODE.")+'</p>'+
+    '<a class="btn btn-ghost" style="margin-top:24px" href="#experience">'+t("Mon parcours ","My background ")+''+ICON.arrow+'</a></div>'+
   '</div></section>'+
   ctaBand()+
   '</div>';
 }
-function ctaBand(){return '<div class="wrap"><div class="cta-band reveal"><h2>Travaillons ensemble</h2><p>Je cherche mon prochain poste en data, BI, IA ou RPA. Écrivez-moi, je réponds avec plaisir.</p><a class="btn btn-grad" href="#contact">Me contacter '+ICON.arrow+'</a></div></div>'}
+function ctaBand(){return '<div class="wrap"><div class="cta-band reveal"><h2>'+t("Travaillons ensemble","Let's work together")+'</h2><p>'+t("Je cherche mon prochain poste en data, BI, IA ou RPA. Écrivez-moi, je réponds avec plaisir.","I'm looking for my next role in data, BI, AI or RPA. Drop me a line, I'll be happy to reply.")+'</p><a class="btn btn-grad" href="#contact">'+t("Me contacter ","Contact me ")+''+ICON.arrow+'</a></div></div>'}
 
 function pageProjects(){
-  var f=[["all","Tous"],["bi","Business Intelligence"],["de","Data engineering"],["ia","IA & machine learning"],["rpa","RPA & automatisation"]];
-  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Projets</h1><p class="page-lede">Stages, missions et projets d\'école. Cliquez sur un projet pour voir comment je m\'y suis prise, étape par étape.</p></div>'+
-  '<div class="filters" role="group" aria-label="Filtrer les projets">'+f.map(function(x,i){return '<button class="filter" data-filter="'+x[0]+'" aria-pressed="'+(i===0)+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  var f=[["all",t("Tous","All")],["bi","Business Intelligence"],["de","Data engineering"],["ia",t("IA & machine learning","AI & machine learning")],["rpa",t("RPA & automatisation","RPA & automation")]];
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">'+t("Projets","Projects")+'</h1><p class="page-lede">'+t("Stages, missions et projets d\'école. Cliquez sur un projet pour voir comment je m\'y suis prise, étape par étape.","Internships, client work and school projects. Click a project to see how I approached it, step by step.")+'</p></div>'+
+  '<div class="filters" role="group" aria-label="'+t("Filtrer les projets","Filter projects")+'">'+f.map(function(x,i){return '<button class="filter" data-filter="'+x[0]+'" aria-pressed="'+(i===0)+'">'+x[1]+'</button>'}).join('')+'</div>'+
   '<div class="grid" id="grid">'+P.map(function(p){return '<a class="card" href="#projet-'+p.id+'" data-cats="'+p.cats.join(' ')+'"><div class="thumb">'+(p.hot?'<span class="badge-hot">'+p.hot+'</span>':'')+visual(p)+'</div><div class="body"><span class="domain">'+esc(p.domain)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.short)+'</p>'+chips(p.tags.slice(0,4))+'</div></a>'}).join('')+'</div>'+
-  '<section class="others"><h2 class="sec-title">Autres projets</h2><ul class="other-list">'+window.OTHER_PROJECTS.map(function(o){return '<li class="reveal"><div><b>'+esc(o[0])+'</b><p>'+esc(o[1])+'</p></div>'+(o[2]?'<span class="badge-hot static">'+o[2]+'</span>':'')+'</li>'}).join('')+'</ul></section>'+
+  '<section class="others"><h2 class="sec-title">'+t("Autres projets","Other projects")+'</h2><ul class="other-list">'+window.OTHER_PROJECTS.map(function(o){return '<li class="reveal"><div><b>'+esc(o[0])+'</b><p>'+esc(o[1])+'</p></div>'+(o[2]?'<span class="badge-hot static">'+o[2]+'</span>':'')+'</li>'}).join('')+'</ul></section>'+
   '</div></div>';
 }
 
@@ -90,56 +92,56 @@ function pageProject(p){
   var i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
   var media=p.gallery.map(function(g){return {type:'img',src:g.src,cap:g.cap}}).concat((p.videos||[]).map(function(v){return {type:'video',src:v.src,poster:v.poster,cap:v.cap}}));
   var actions='';
-  if(p.demo) actions+='<a class="btn btn-grad" href="'+p.demo+'" target="_blank" rel="noopener">Voir la démo en ligne '+ICON.arrow+'</a>';
-  if(media.length) actions+='<a class="btn '+(p.demo?'btn-ghost':'btn-grad')+'" href="#gal-'+p.id+'" data-scroll="gal-'+p.id+'">Les captures '+ICON.arrow+'</a>';
-  if(p.report) actions+='<a class="btn btn-ghost" href="'+p.report+'" target="_blank" rel="noopener">Lire le rapport</a>';
-  if(p.repo) actions+='<a class="btn btn-ghost" href="'+p.repo+'" target="_blank" rel="noopener">Code sur GitHub</a>';
-  var html='<div class="page"><div class="wrap"><div class="proj-hero"><a class="back" href="#projets">‹ Tous les projets</a><div class="ctx">'+esc(p.ctx)+'</div><h1 tabindex="-1">'+esc(p.title)+'</h1><p class="lede">'+esc(p.lede)+'</p>'+chips(p.tags)+(actions?'<div class="actions">'+actions+'</div>':'')+
+  if(p.demo) actions+='<a class="btn btn-grad" href="'+p.demo+'" target="_blank" rel="noopener">'+t("Voir la démo en ligne ","See the live demo ")+''+ICON.arrow+'</a>';
+  if(media.length) actions+='<a class="btn '+(p.demo?'btn-ghost':'btn-grad')+'" href="#gal-'+p.id+'" data-scroll="gal-'+p.id+'">'+t("Les captures ","Screenshots ")+''+ICON.arrow+'</a>';
+  if(p.report) actions+='<a class="btn btn-ghost" href="'+p.report+'" target="_blank" rel="noopener">'+t("Lire le rapport","Read the report")+'</a>';
+  if(p.repo) actions+='<a class="btn btn-ghost" href="'+p.repo+'" target="_blank" rel="noopener">'+t("Code sur GitHub","Code on GitHub")+'</a>';
+  var html='<div class="page"><div class="wrap"><div class="proj-hero"><a class="back" href="#projets">‹ '+t("Tous les projets","All projects")+'</a><div class="ctx">'+esc(p.ctx)+'</div><h1 tabindex="-1">'+esc(p.title)+'</h1><p class="lede">'+esc(p.lede)+'</p>'+chips(p.tags)+(actions?'<div class="actions">'+actions+'</div>':'')+
     '<div class="cover">'+(p.cover?'<img src="'+p.cover+'" alt="'+esc(p.title)+'">':'<div style="position:relative;height:340px">'+art(p.art)+'</div>')+'</div>'+
     (p.kpis?'<div class="kpis">'+p.kpis.map(function(k){return '<div class="kpi"><b class="grad-text">'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('')+'</div>':'')+
   '</div>'+
-  '<div class="parts">'+p.parts.map(function(pt,n){return '<article class="part reveal"><span class="num">Étape '+(n+1)+'</span><h3>'+pt.t+'</h3><p class="sub">'+pt.s+'</p><div class="pbody">'+pt.h+'</div></article>'}).join('')+
-  (p.results?'<article class="part reveal"><span class="num">Résultats</span><h3>Évaluation</h3><p class="sub">Les chiffres clés</p><div class="pbody"><table class="results"><thead><tr><th>Module</th><th>Mesure</th><th>Résultat</th></tr></thead><tbody>'+p.results.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div></article>':'')+
+  '<div class="parts">'+p.parts.map(function(pt,n){return '<article class="part reveal"><span class="num">'+t('Étape ','Step ')+(n+1)+'</span><h3>'+pt.t+'</h3><p class="sub">'+pt.s+'</p><div class="pbody">'+pt.h+'</div></article>'}).join('')+
+  (p.results?'<article class="part reveal"><span class="num">'+t("Résultats","Results")+'</span><h3>'+t("Évaluation","Evaluation")+'</h3><p class="sub">'+t("Les chiffres clés","Key figures")+'</p><div class="pbody"><table class="results"><thead><tr><th>Module</th><th>'+t("Mesure","Metric")+'</th><th>'+t("Résultat","Result")+'</th></tr></thead><tbody>'+p.results.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div></article>':'')+
   '</div>'+
-  (p.next?'<div class="callout reveal"><p><b>Prochaines étapes.</b> '+p.next+'</p></div>':'')+
-  '<section id="gal-'+p.id+'" style="padding-bottom:0"><h2 class="sec-title" style="margin-bottom:20px">Galerie</h2>'+
-  (media.length?'<div class="gallery">'+media.map(function(m,n){return '<button class="g-item'+(m.type==='video'?' video':'')+'" data-gal="'+p.id+'" data-i="'+n+'" aria-label="Agrandir : '+esc(m.cap)+'"><img src="'+(m.poster||m.src)+'" alt="" loading="lazy"><span class="cap">'+esc(m.cap)+'</span></button>'}).join('')+'</div>':'<div class="empty-media">'+(p.id==='amaris'||p.id==='talan'?'Les captures de ce projet ne sont pas publiées, par confidentialité envers le client.':'Captures et vidéos à venir.')+'</div>')+
+  (p.next?'<div class="callout reveal"><p><b>'+t("Prochaines étapes.","Next steps.")+'</b> '+p.next+'</p></div>':'')+
+  '<section id="gal-'+p.id+'" style="padding-bottom:0"><h2 class="sec-title" style="margin-bottom:20px">'+t("Galerie","Gallery")+'</h2>'+
+  (media.length?'<div class="gallery">'+media.map(function(m,n){return '<button class="g-item'+(m.type==='video'?' video':'')+'" data-gal="'+p.id+'" data-i="'+n+'" aria-label="'+t('Agrandir : ','Enlarge: ')+esc(m.cap)+'"><img src="'+(m.poster||m.src)+'" alt="" loading="lazy"><span class="cap">'+esc(m.cap)+'</span></button>'}).join('')+'</div>':'<div class="empty-media">'+(p.id==='amaris'||p.id==='talan'?t('Les captures de ce projet ne sont pas publiées, par confidentialité envers le client.','Screenshots of this project are not published, to respect client confidentiality.'):t('Captures et vidéos à venir.','Screenshots and videos coming soon.'))+'</div>')+
   '</section>'+
-  '<nav class="proj-nav" aria-label="Autres projets"><a href="#projet-'+prev.id+'"><small>Projet précédent</small><b>'+esc(prev.title)+'</b></a><a href="#projet-'+next.id+'"><small>Projet suivant</small><b>'+esc(next.title)+'</b></a></nav>'+
+  '<nav class="proj-nav" aria-label="'+t("Autres projets","Other projects")+'"><a href="#projet-'+prev.id+'"><small>'+t("Projet précédent","Previous project")+'</small><b>'+esc(prev.title)+'</b></a><a href="#projet-'+next.id+'"><small>'+t("Projet suivant","Next project")+'</small><b>'+esc(next.title)+'</b></a></nav>'+
   '</div><section></section></div>';
   currentMedia[p.id]=media;
   return html;
 }
 
 function pageExperience(){
-  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Expérience</h1><p class="page-lede">Mon parcours, en commençant par ce que je fais aujourd\'hui.</p></div>'+
-  '<div class="xp-list">'+window.EXPERIENCES.map(function(x){return '<article class="xp reveal"><div>'+(x.logo?'<img class="xp-logo" src="'+x.logo+'" alt="Logo '+esc(x.org)+'" loading="lazy">':'')+'<div class="when">'+x.when+'</div><span class="where">'+x.where+'</span>'+(x.now?'<span class="now">En cours</span>':'')+'</div><div><h3>'+x.title+'</h3><div class="org">'+x.org+'</div><ul>'+x.bullets.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>'+chips(x.tags)+(x.link?'<a class="more" href="#projet-'+x.link+'">Voir le projet ›</a>':'')+'</div></article>'}).join('')+'</div>'+
-  '<section><h2 class="sec-title" style="margin-bottom:24px">Formation</h2><div class="edu">'+window.EDUCATION.map(function(e){return '<article class="edu-card reveal"><h3>'+e.title+'</h3><div class="org">'+e.org+'</div><p style="color:var(--dim);font-weight:700;font-size:13.5px;margin-bottom:8px">'+e.when+'</p><p>'+e.text+'</p></article>'}).join('')+'</div></section>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">'+t("Expérience","Experience")+'</h1><p class="page-lede">'+t("Mon parcours, en commençant par ce que je fais aujourd\'hui.","My career path, starting with what I do today.")+'</p></div>'+
+  '<div class="xp-list">'+window.EXPERIENCES.map(function(x){return '<article class="xp reveal"><div>'+(x.logo?'<img class="xp-logo" src="'+x.logo+'" alt="'+t('Logo ','Logo of ')+esc(x.org)+'" loading="lazy">':'')+'<div class="when">'+x.when+'</div><span class="where">'+x.where+'</span>'+(x.now?'<span class="now">'+t("En cours","Current")+'</span>':'')+'</div><div><h3>'+x.title+'</h3><div class="org">'+x.org+'</div><ul>'+x.bullets.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>'+chips(x.tags)+(x.link?'<a class="more" href="#projet-'+x.link+'">'+t("Voir le projet ›","See the project ›")+'</a>':'')+'</div></article>'}).join('')+'</div>'+
+  '<section><h2 class="sec-title" style="margin-bottom:24px">'+t("Formation","Education")+'</h2><div class="edu">'+window.EDUCATION.map(function(e){return '<article class="edu-card reveal"><h3>'+e.title+'</h3><div class="org">'+e.org+'</div><p style="color:var(--dim);font-weight:700;font-size:13.5px;margin-bottom:8px">'+e.when+'</p><p>'+e.text+'</p></article>'}).join('')+'</div></section>'+
   '</div>'+ctaBand()+'</div>';
 }
 
 function pageSkills(){
-  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Compétences</h1><p class="page-lede">Uniquement des outils que j\'ai vraiment utilisés. Pour chacun, le projet où vous pouvez le voir à l\'œuvre.</p></div>'+'<div class="stack-wall">'+window.STACK.map(function(s){return '<div class="stack-tile reveal"><img src="assets/stack/'+s[1]+'.png" alt="" loading="lazy"><span>'+s[0]+'</span></div>'}).join('')+'</div>'+
-  '<div class="skills">'+window.SKILLS.map(function(s){return '<article class="skill reveal" style="--c:'+s.c+'"><h3>'+s.t+'</h3>'+chips(s.items)+'<p class="proof">Vu dans : '+s.proof.map(function(id){var p=byId(id);return '<a href="#projet-'+id+'">'+esc(p.title)+'</a>'}).join(', ')+'</p></article>'}).join('')+'</div>'+
-  '<p class="notions"><b>Notions acquises pendant mon cursus :</b> Hadoop, Hive, Spark, SAP (BW, HANA, Fiori), Dynamics 365 CRM, Java / Spring Boot, .NET, réseaux et sécurité (EVE-NG, FortiGate).</p>'+
-  '<section><h2 class="sec-title">Langues</h2><div class="langs">'+window.LANGS.map(function(l){return '<div class="lang reveal"><b>'+l[0]+'</b><span>'+l[1]+'</span><div class="meter"><i style="width:'+l[2]+'%"></i></div></div>'}).join('')+'</div></section>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">'+t("Compétences","Skills")+'</h1><p class="page-lede">'+t("Uniquement des outils que j\'ai vraiment utilisés. Pour chacun, le projet où vous pouvez le voir à l\'œuvre.","Only tools I have actually used. For each one, the project where you can see it in action.")+'</p></div>'+'<div class="stack-wall">'+window.STACK.map(function(s){return '<div class="stack-tile reveal"><img src="assets/stack/'+s[1]+'.png" alt="" loading="lazy"><span>'+s[0]+'</span></div>'}).join('')+'</div>'+
+  '<div class="skills">'+window.SKILLS.map(function(s){return '<article class="skill reveal" style="--c:'+s.c+'"><h3>'+s.t+'</h3>'+chips(s.items)+'<p class="proof">'+t('Vu dans : ','Seen in: ')+s.proof.map(function(id){var p=byId(id);return '<a href="#projet-'+id+'">'+esc(p.title)+'</a>'}).join(', ')+'</p></article>'}).join('')+'</div>'+
+  '<p class="notions">'+t("<b>Notions acquises pendant mon cursus :</b> Hadoop, Hive, Spark, SAP (BW, HANA, Fiori), Dynamics 365 CRM, Java / Spring Boot, .NET, réseaux et sécurité (EVE-NG, FortiGate).","<b>Also covered during my studies:</b> Hadoop, Hive, Spark, SAP (BW, HANA, Fiori), Dynamics 365 CRM, Java / Spring Boot, .NET, networking and security (EVE-NG, FortiGate).")+'</p>'+
+  '<section><h2 class="sec-title">'+t("Langues","Languages")+'</h2><div class="langs">'+window.LANGS.map(function(l){return '<div class="lang reveal"><b>'+l[0]+'</b><span>'+l[1]+'</span><div class="meter"><i style="width:'+l[2]+'%"></i></div></div>'}).join('')+'</div></section>'+
   '</div></div>';
 }
 
 function pageCerts(){
-  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Certifications</h1><p class="page-lede">Parce qu\'on n\'a jamais fini d\'apprendre. Cliquez sur un certificat pour l\'agrandir.</p></div>'+
-  '<div class="certs">'+window.CERTS.map(function(c,n){return '<article class="cert reveal"><button class="c-img" data-cert="'+n+'" aria-label="Agrandir le certificat : '+esc(c.title)+'">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':'<div class="c-ph"><div><b>'+esc(c.issuer)+'</b><small>Certificat</small></div></div>')+'</button><div class="c-body"><h3>'+esc(c.title)+'</h3><div class="issuer">'+esc(c.issuer)+(c.date?' · '+c.date:'')+'</div><div class="c-foot"><span class="state '+c.state+'">'+c.stateLabel+'</span>'+(c.url?'<a class="verify" href="'+c.url+'" target="_blank" rel="noopener">Vérifier</a>':'')+'</div></div></article>'}).join('')+'</div>'+
+  return '<div class="page"><div class="wrap"><div class="page-top"><h1 class="page-title">Certifications</h1><p class="page-lede">'+t("Parce qu\'on n\'a jamais fini d\'apprendre. Cliquez sur un certificat pour l\'agrandir.","Because learning never stops. Click a certificate to enlarge it.")+'</p></div>'+
+  '<div class="certs">'+window.CERTS.map(function(c,n){return '<article class="cert reveal"><button class="c-img" data-cert="'+n+'" aria-label="'+t('Agrandir le certificat : ','Enlarge certificate: ')+esc(c.title)+'">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':'<div class="c-ph"><div><b>'+esc(c.issuer)+'</b><small>'+t("Certificat","Certificate")+'</small></div></div>')+'</button><div class="c-body"><h3>'+esc(c.title)+'</h3><div class="issuer">'+esc(c.issuer)+(c.date?' · '+c.date:'')+'</div><div class="c-foot"><span class="state '+c.state+'">'+c.stateLabel+'</span>'+(c.url?'<a class="verify" href="'+c.url+'" target="_blank" rel="noopener">'+t("Vérifier","Verify")+'</a>':'')+'</div></div></article>'}).join('')+'</div>'+
   '</div><section></section></div>';
 }
 
 function pageContact(){
-  var cards='<button class="c-card" data-copy="'+C.email+'"><span class="c-ico">'+ICON.mail+'</span><span><small>E-mail · cliquer pour copier</small><b>'+C.email+'</b></span></button>'+
+  var cards='<button class="c-card" data-copy="'+C.email+'"><span class="c-ico">'+ICON.mail+'</span><span><small>'+t("E-mail · cliquer pour copier","Email · click to copy")+'</small><b>'+C.email+'</b></span></button>'+
     '<a class="c-card" href="'+C.linkedin+'" target="_blank" rel="noopener"><span class="c-ico">'+ICON.li+'</span><span><small>LinkedIn</small><b>'+C.linkedinLabel+'</b></span></a>'+
     (C.github?'<a class="c-card" href="'+C.github+'" target="_blank" rel="noopener"><span class="c-ico">'+ICON.gh+'</span><span><small>GitHub</small><b>'+C.github.replace('https://','')+'</b></span></a>':'')+
-    '<div class="c-card"><span class="c-ico">'+ICON.pin+'</span><span><small>Localisation</small><b>'+C.city+'</b></span></div>';
-  return '<div class="page"><div class="wrap"><div class="contact-hero"><h1>On en <span class="grad-text">parle ?</span></h1><p>Je cherche un poste en data analytics, BI, IA ou RPA (CDI, CDD ou CIVP). Une question sur un projet, une opportunité, ou juste envie d\'échanger ? Le plus simple, c\'est l\'e-mail.</p></div>'+
+    '<div class="c-card"><span class="c-ico">'+ICON.pin+'</span><span><small>'+t("Localisation","Location")+'</small><b>'+C.city+'</b></span></div>';
+  return '<div class="page"><div class="wrap"><div class="contact-hero"><h1>'+t("On en <span class=\"grad-text\">parle ?</span>","Let\u2019s <span class=\"grad-text\">talk</span>")+'</h1><p>'+t("Je cherche un poste en data analytics, BI, IA ou RPA (CDI, CDD ou CIVP). Une question sur un projet, une opportunité, ou juste envie d\'échanger ? Le plus simple, c\'est l\'e-mail.","I'm looking for a role in data analytics, BI, AI or RPA, full-time or fixed-term, on-site or remote. A question about a project, an opportunity, or just want to chat? Email is the easiest way to reach me.")+'</p></div>'+
   '<div class="contact-cards">'+cards+'</div>'+
-  '<div class="contact-actions"><a class="btn btn-grad" href="mailto:'+C.email+'">'+ICON.mail.replace('<svg','<svg fill="none" stroke="currentColor" stroke-width="2"')+' M\'écrire un e-mail</a></div>'+
+  '<div class="contact-actions"><a class="btn btn-grad" href="mailto:'+C.email+'">'+ICON.mail.replace('<svg','<svg fill="none" stroke="currentColor" stroke-width="2"')+' '+t('M\'écrire un e-mail','Send me an email')+'</a></div>'+
   '</div><section></section></div>';
 }
 
@@ -162,9 +164,10 @@ function route(){
   window.scrollTo(0,0);
   $$('.menu a').forEach(function(a){a.classList.toggle('active',a.dataset.page===key);a.setAttribute('aria-current',a.dataset.page===key?'page':'false')});
   closeMenu();
-  document.title=(h==='accueil'?'':(($('h1',app)||{}).textContent||'')+' · ')+'Molka Amara — Data, IA & RPA';
-  if(lastPage!==null && focusTitle){var t=$('h1',app);if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}
+  document.title=(h==='accueil'?'':(($('h1',app)||{}).textContent||'')+' · ')+t('Molka Amara — Data, IA & RPA','Molka Amara — Data, AI & RPA');
+  if(lastPage!==null && focusTitle){var h1=$('h1',app);if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}}
   lastPage=h;
+  var ls=$('.lang-switch');if(ls)ls.setAttribute('href',ls.getAttribute('data-base')+location.hash);
   enhance();
 }
 window.addEventListener('hashchange',route);
@@ -183,10 +186,10 @@ function enhance(){
     openLB(list,+b.dataset.cert,b)})});
   $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     var v=b.dataset.copy;
-    try{navigator.clipboard.writeText(v).then(function(){toast('Adresse e-mail copiée')},function(){toast(v)})}catch(e){toast(v)}
+    try{navigator.clipboard.writeText(v).then(function(){toast(t('Adresse e-mail copiée','Email address copied'))},function(){toast(v)})}catch(e){toast(v)}
   })});
   var intro=$('[data-intro]');
-  if(intro)intro.addEventListener('click',function(){openLB([{type:'video',src:C.introVideo,cap:'Vidéo de présentation'}],0,intro)});
+  if(intro)intro.addEventListener('click',function(){openLB([{type:'video',src:C.introVideo,cap:t('Vidéo de présentation','Introduction video')}],0,intro)});
 }
 
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
@@ -228,7 +231,7 @@ function renderLB(){
   var m=lbList[lbI];
   if(m.type==='video')lbMedia.innerHTML='<video src="'+m.src+'" controls autoplay playsinline'+(m.poster?' poster="'+m.poster+'"':'')+'></video>';
   else if(m.type==='img')lbMedia.innerHTML='<img src="'+m.src+'" alt="'+esc(m.cap)+'">';
-  else lbMedia.innerHTML='<div class="empty-media" style="min-width:min(520px,80vw);padding:60px 30px">L\'image de ce certificat sera ajoutée prochainement.</div>';
+  else lbMedia.innerHTML='<div class="empty-media" style="min-width:min(520px,80vw);padding:60px 30px">'+t("L\'image de ce certificat sera ajoutée prochainement.","The image of this certificate will be added soon.")+'</div>';
   lbCap.textContent=m.cap+(lbList.length>1?'  ·  '+(lbI+1)+' / '+lbList.length:'');
   $('#lb-prev').style.visibility=$('#lb-next').style.visibility=lbList.length>1?'visible':'hidden';
 }
